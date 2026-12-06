@@ -32,44 +32,41 @@ void main() {
       store.add(Recipe.fromCsv(line));
     } on FormatException catch (error) {
       rejected++;
-      print('Відхилено рядок: ' + error.message);
+      print('Відхилено рядок: ${error.message}');
     } on ArgumentError catch (error) {
       rejected++;
-      print('Відхилено рядок: ' + error.message.toString());
+      print('Відхилено рядок: $error');
     }
   }
 
   final recipes = store.all.toList();
   final (count, mean) = stats(recipes);
-  print('Збережено рецептів: ' + count.toString());
-  print('Відхилено: ' + rejected.toString());
-  print('Середній час: ' + mean.toStringAsFixed(1) + ' хв');
+  print('Збережено рецептів: $count');
+  print('Відхилено: $rejected');
+  print('Середній час: ${mean.toStringAsFixed(1)} хв');
   for (final group in recipes.byCuisine().entries) {
-    print(group.key + ': ' + group.value.length.toString());
+    print('${group.key}: ${group.value.length}');
   }
 
   final original = Recipe.fromCsv(lines.first);
   final same = Recipe.fromCsv(lines.first);
-  print('Порівняння за значенням: ' + (original == same).toString());
-  print('Set з двох однакових рецептів: ' +
-      <Recipe>{original, same}.length.toString());
+  print('Порівняння за значенням: ${original == same}');
+  print('Set з двох однакових рецептів: ${<Recipe>{original, same}.length}');
 
   final ingredient1 = Ingredient.cached('сир', 200, Unit.gram);
   final ingredient2 = Ingredient.cached('сир', 200, Unit.gram);
-  print('Фабричне кешування (identical): ' +
-      identical(ingredient1, ingredient2).toString());
+  print('Фабричне кешування (identical): ${identical(ingredient1, ingredient2)}');
 
   final preview = RecipePreview(original.title, original.minutes);
-  print('Первинний конструктор: ' + preview.toString());
+  print('Первинний конструктор: $preview');
   final found = store.findById(original.id);
-  print('Пошук у Repository: ' + (found?.title ?? 'не знайдено'));
-  print('Фільтр швидких: ' +
-      store.where((recipe) => recipe.isQuick).length.toString());
+  print("Пошук у Repository: ${found?.title ?? 'не знайдено'}");
+  print('Фільтр швидких: ${store.where((recipe) => recipe.isQuick).length}');
 
   for (final state in <RecipeState>[
     const DraftState(), const ReadyState(), const CookedState(),
   ]) {
-    print('Стан: ' + state.describe() + ' / ' + stateLabel(state));
+    print('Стан: ${state.describe()} / ${stateLabel(state)}');
   }
 
   final when = DateTime.utc(2026, 11, 9);
@@ -83,7 +80,6 @@ void main() {
     }
   }
 
-  print('Порада: ' + advice(recipes.last));
-  print('Складність рамену: ' + Difficulty.hard.label +
-      ', коефіцієнт ' + Difficulty.hard.weight.toString());
+  print('Порада: ${advice(recipes.last)}');
+  print('Складність рамену: ${Difficulty.hard.label}, коефіцієнт ${Difficulty.hard.weight}');
 }
