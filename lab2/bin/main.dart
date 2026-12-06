@@ -78,7 +78,9 @@ void main() {
     RemovedEvent(original.id, when),
   ];
   for (final event in events) {
-    if (event is AuditMixin) print(event.auditLine);
+    if (event is AuditMixin) {
+      print(event.auditLine);
+    }
   }
 
   print('Порада: ' + advice(recipes.last));
