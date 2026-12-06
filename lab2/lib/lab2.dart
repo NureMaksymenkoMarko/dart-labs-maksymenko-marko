@@ -10,7 +10,7 @@ enum Unit {
   double normalize(double value) => value * factor;
   static Unit parse(String symbol) => values.firstWhere(
     (u) => u.symbol == symbol,
-    orElse: () => throw FormatException('Одиниця: ' + symbol),
+    orElse: () => throw FormatException('Одиниця: $symbol'),
   );
 }
 
@@ -23,7 +23,7 @@ enum Difficulty {
   bool get needsExperience => weight >= 3;
   static Difficulty parse(String text) => values.firstWhere(
     (d) => d.label == text,
-    orElse: () => throw FormatException('Складність: ' + text),
+    orElse: () => throw FormatException('Складність: $text'),
   );
 }
 
@@ -58,7 +58,7 @@ final class Ingredient {
   @override
   int get hashCode => Object.hash(name, quantity, unit);
   @override
-  String toString() => name + ': ' + quantity.toString() + unit.symbol;
+  String toString() => '$name: $quantity${unit.symbol}';
 }
 
 /// Незмінна сутність предметної області.
@@ -103,7 +103,7 @@ final class Recipe implements Identifiable {
   final DateTime addedAt;
 
   @override
-  String get id => cuisine.toLowerCase() + ':' + title.toLowerCase();
+  String get id => '${cuisine.toLowerCase()}:${title.toLowerCase()}';
   /// Обчислювана ознака швидкого рецепта.
   bool get isQuick => minutes <= 60;
   /// Обчислювана кількість інгредієнтів.
@@ -134,7 +134,7 @@ final class Recipe implements Identifiable {
   );
   @override
   String toString() =>
-      title + ' (' + cuisine + '; ' + minutes.toString() + ' хв)';
+      '$title ($cuisine; $minutes хв)';
 }
 
 typedef _Data = ({
@@ -145,9 +145,7 @@ final _ingredientRegex = RegExp(
   r'^(?<name>[А-Яа-яІіЇїЄєҐґA-Za-z][А-Яа-яІіЇїЄєҐґA-Za-z0-9 -]*):(?<amount>\d+(?:[.,]\d+)?)(?<unit>г|кг|мл|л|шт)$',
 );
 String _dateString(DateTime d) =>
-    d.year.toString().padLeft(4, '0') + '-' +
-    d.month.toString().padLeft(2, '0') + '-' +
-    d.day.toString().padLeft(2, '0');
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 _Data _parseCsv(String line) {
   final fields = line.split(';');
   if (fields.length != 6) {
@@ -188,7 +186,7 @@ final class RecipePreview(final String title, final int minutes) {
   /// Обчислювана ознака.
   bool get isQuick => minutes <= 60;
   @override
-  String toString() => title + ': ' + minutes.toString() + ' хв';
+  String toString() => '$title: $minutes хв';
 }
 
 /// Узагальнене сховище з обмеженням T extends Identifiable.
@@ -262,7 +260,7 @@ abstract class RecipeEvent {
 mixin AuditMixin on RecipeEvent {
   /// Уніфікований рядок аудиту.
   String get auditLine =>
-      time.toIso8601String() + ' [' + recipeId + '] ' + describe();
+      '${time.toIso8601String()} [$recipeId] ${describe()}';
 }
 
 /// Запис додавання.
