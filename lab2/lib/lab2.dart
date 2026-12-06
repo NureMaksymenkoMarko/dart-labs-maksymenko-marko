@@ -111,7 +111,9 @@ final class Recipe implements Identifiable {
 
   @override
   bool operator ==(Object other) {
-    if (other is! Recipe) return false;
+    if (other is! Recipe) {
+      return false;
+    }
     if (title != other.title || cuisine != other.cuisine ||
         minutes != other.minutes || difficulty != other.difficulty ||
         addedAt != other.addedAt ||
@@ -119,7 +121,9 @@ final class Recipe implements Identifiable {
       return false;
     }
     for (var i = 0; i < ingredients.length; i++) {
-      if (ingredients[i] != other.ingredients[i]) return false;
+      if (ingredients[i] != other.ingredients[i]) {
+        return false;
+      }
     }
     return true;
   }
@@ -146,7 +150,9 @@ String _dateString(DateTime d) =>
     d.day.toString().padLeft(2, '0');
 _Data _parseCsv(String line) {
   final fields = line.split(';');
-  if (fields.length != 6) throw FormatException('Очікується 6 полів', line);
+  if (fields.length != 6) {
+    throw FormatException('Очікується 6 полів', line);
+  }
   final minutes = int.tryParse(fields[2]);
   final date = DateTime.tryParse(fields[5]);
   if (minutes == null || date == null ||
@@ -156,11 +162,15 @@ _Data _parseCsv(String line) {
   final ingredients = <Ingredient>[];
   for (final text in fields[4].split('|')) {
     final match = _ingredientRegex.firstMatch(text.trim());
-    if (match == null) throw FormatException('Інгредієнт', text);
+    if (match == null) {
+      throw FormatException('Інгредієнт', text);
+    }
     final quantity = double.tryParse(
       (match.namedGroup('amount') ?? '').replaceAll(',', '.'),
     );
-    if (quantity == null) throw FormatException('Кількість', text);
+    if (quantity == null) {
+      throw FormatException('Кількість', text);
+    }
     ingredients.add(Ingredient.cached(
       match.namedGroup('name') ?? '', quantity,
       Unit.parse(match.namedGroup('unit') ?? ''),
@@ -275,7 +285,9 @@ final class RemovedEvent extends RecipeEvent with AuditMixin {
 extension RecipesExtension on Iterable<Recipe> {
   /// Середній час.
   double get averageMinutes {
-    if (isEmpty) return 0;
+    if (isEmpty) {
+      return 0;
+    }
     return fold<int>(0, (sum, r) => sum + r.minutes) / length;
   }
   /// Групування.
