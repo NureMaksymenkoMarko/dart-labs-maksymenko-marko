@@ -1,1 +1,9 @@
 include: package:lints/recommended.yaml
+analyzer:
+  errors:
+    unawaited_futures: error
+    discarded_futures: error
+linter:
+  rules:
+    - unawaited_futures
+    - discarded_futures
