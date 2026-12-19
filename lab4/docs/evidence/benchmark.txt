@@ -1,0 +1,26 @@
+﻿Date: 2026-12-19
+Dart SDK: 3.13.7
+Platform: Windows x64
+Scenario: list three recipes
+Runs per mode: 5
+Unit: milliseconds
+
+JIT:
+1193.1088
+1279.7701
+1278.2032
+1233.0113
+1221.995
+
+AOT:
+29.3363
+20.7681
+21.3059
+20.7387
+20.9632
+
+Average JIT: 1241.22 ms
+Average AOT: 22.62 ms
+Speedup: 54.87x
+
+Transitive dependencies: 45
